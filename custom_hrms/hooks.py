@@ -5,6 +5,12 @@ app_description = "Custom HRMS modifications"
 app_email = "shehrozriaz789@gmail.com"
 app_license = "mit"
 
+
+
+# Apply override after app installation and on boot
+# after_app_install = "custom_hrms.overrides.salary_slip.apply_override"
+# boot_session = "custom_hrms.overrides.salary_slip.apply_override"
+
 # Apps
 # ------------------
 
