@@ -4,10 +4,7 @@ from frappe.utils import add_days, flt, getdate, rounded
 from hrms.payroll.doctype.salary_slip.salary_slip import SalarySlip
 from erpnext.accounts.utils import get_fiscal_year
 
-
 def custom_get_total_taxable_amount(self):
-
-	print("\n\nCustom get_total_taxable_amount called")
 
 	self.add_column("Total Taxable Amount")
 
@@ -37,7 +34,6 @@ def custom_get_total_taxable_amount(self):
 				tax_exemption_declaration = last_ss.get("tax_exemption_declaration", 0.0)
 				standard_tax_exemption_amount = last_ss.get("standard_tax_exemption_amount", 0.0)
 
-		# Get current fiscal year
 		fiscal_year = frappe.db.get_value(
 			"Fiscal Year",
 			{
@@ -47,11 +43,9 @@ def custom_get_total_taxable_amount(self):
 			"name",
 		)
 		if not fiscal_year:
-			# Fallback to user default if not found
 			fiscal_year = frappe.defaults.get_user_default("fiscal_year")
 		emp_details["fiscal_year"] = fiscal_year
 
-		# Get Employee Expense Claims (in this period, status = Paid)
 		expense_claims = frappe.get_all(
 			"Expense Claim",
 			filters={
@@ -78,7 +72,6 @@ def custom_get_total_taxable_amount(self):
 
 
 		if annual_taxable_amount:
-			# Remove exemptions already factored into salary slip so that report can apply its own logic (declaration vs proof)
 			total_taxable_amount = (
 				flt(annual_taxable_amount)
 				+ flt(tax_exemption_declaration)
@@ -93,8 +86,6 @@ def custom_get_total_taxable_amount(self):
 
 def custom_compute_taxable_earnings_for_year(self):
 
-    print("\n\nCustom compute_taxable_earnings_for_year called")
-    # Fetch expense claims for the employee that are "Paid" and within the same fiscal year as the salary slip
     fiscal_year = get_fiscal_year(date=self.start_date, company=self.company, as_dict=1)
 
     expense_claims = frappe.get_all(
@@ -124,7 +115,6 @@ def custom_compute_taxable_earnings_for_year(self):
                 total_medical_amount += detail["amount"]
 
 
-    # get taxable_earnings, opening_taxable_earning, paid_taxes for previous period
     self.previous_taxable_earnings, exempted_amount = self.get_taxable_earnings_for_prev_period(
         self.payroll_period.start_date, self.start_date, self.tax_slab.allow_tax_exemption
     )

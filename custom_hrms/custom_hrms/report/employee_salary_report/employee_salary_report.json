@@ -1,0 +1,27 @@
+{
+ "add_total_row": 1,
+ "disable_prepared_report": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "module": "Custom HRMS",
+ "name": "Employee Salary Report",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Salary Slip",
+ "report_name": "Employee Salary Report",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "HR User"},
+  {"role": "HR Manager"}
+ ],
+ "filters": [
+  {"fieldname": "payroll_period", "label": "Payroll Period", "fieldtype": "Link", "options": "Payroll Period", "reqd": 1},
+  {"fieldname": "currency", "label": "Currency", "fieldtype": "Link", "options": "Currency"},
+  {"fieldname": "employee", "label": "Employee", "fieldtype": "Link", "options": "Employee"},
+  {"fieldname": "company", "label": "Company", "fieldtype": "Link", "options": "Company", "reqd": 1},
+  {"fieldname": "department", "label": "Department", "fieldtype": "Link", "options": "Department"},
+  {"fieldname": "designation", "label": "Designation", "fieldtype": "Link", "options": "Designation"},
+  {"fieldname": "branch", "label": "Branch", "fieldtype": "Link", "options": "Branch"}
+ ]
+}
