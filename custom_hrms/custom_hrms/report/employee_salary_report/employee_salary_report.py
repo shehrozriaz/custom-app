@@ -88,6 +88,34 @@ def execute(filters=None):
             row["total_tax_deducted"] = tax_row.get("total_tax_deducted", 0.0)
             row["payable_tax"] = tax_row.get("payable_tax", 0.0)
 
+        # Medical Reimbursement
+        medical_amount = 0.0
+        pp = frappe.db.get_value("Payroll Period", filters.get("payroll_period"), ["start_date", "end_date"], as_dict=True)
+        if pp:
+            expense_claims = frappe.get_all(
+                "Expense Claim",
+                filters={
+                    "employee": emp,
+                    "docstatus": 1,
+                    "status": "Paid",
+                    "posting_date": ["between", [pp.start_date, pp.end_date]],
+                },
+                fields=["name"],
+            )
+            for claim in expense_claims:
+                medical_details = frappe.get_all(
+                    "Expense Claim Detail",
+                    filters={
+                        "parent": claim["name"],
+                        "expense_type": "Medical"
+                    },
+                    fields=["amount"]
+                )
+                for detail in medical_details:
+                    medical_amount += detail["amount"]
+        if medical_amount:
+            row["medical_reimbursement"] = medical_amount
+
     data = list(employee_map.values())
     return columns, data
 
@@ -212,6 +240,13 @@ def get_columns(earning_types, ded_types):
             {
                 "label": _("Net Pay"),
                 "fieldname": "net_pay",
+                "fieldtype": "Currency",
+                "options": "currency",
+                "width": 120,
+            },
+            {
+                "label": _("Medical Reimbursement"),
+                "fieldname": "medical_reimbursement",
                 "fieldtype": "Currency",
                 "options": "currency",
                 "width": 120,
