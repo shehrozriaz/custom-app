@@ -1,0 +1,9 @@
+.import-preview { width:100%; border-collapse: collapse; font-family: var(--font-family, Arial, sans-serif); }
+.import-preview thead th { padding: 8px; text-align: left; border-bottom: 1px solid #ddd; }
+.import-preview tbody td { padding: 6px 8px; border-bottom: 1px solid #f2f2f2; }
+.row-duplicate { background-color: #ffecec; } /* light red */
+.row-existing  { background-color: #fff9e6; } /* light yellow */
+.row-valid     { background-color: #effaf0; } /* light green */
+.row-invalid   { background-color: #fff9e6; } /* light yellow */
+.cell-invalid { font-weight: 600; }
+.cell-note { color: #666; font-size: 0.9em; margin-left: 4px; }
