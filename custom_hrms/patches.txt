@@ -4,3 +4,5 @@
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+custom_hrms.patches.add_tender_to_je_reference_type
+custom_hrms.patches.add_performance_bond_to_je_reference_type

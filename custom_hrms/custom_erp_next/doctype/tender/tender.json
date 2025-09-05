@@ -1,0 +1,328 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2025-08-25 16:25:39.387719",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_yzvb",
+  "naming_series",
+  "from_opportunity",
+  "status",
+  "column_break_upzs",
+  "customer_name",
+  "is_bid_security_declaration",
+  "declaration_posting_date",
+  "column_break_mnvm",
+  "project",
+  "declaration_reference_no",
+  "section_break_kaep",
+  "column_break_poiu",
+  "amount",
+  "type",
+  "issuing_date",
+  "expiry_date",
+  "column_break_xjsg",
+  "bank",
+  "reference_number",
+  "section_break_cidn",
+  "bid_security_declaration_attachment",
+  "bid_security",
+  "bid_security_return",
+  "column_break_kwwa",
+  "remarks",
+  "more_info",
+  "company",
+  "stage",
+  "project_status",
+  "has_security_bond_entry",
+  "converted_to_performance",
+  "column_break_xwfe",
+  "currency",
+  "performance_bond",
+  "details_updated",
+  "column_break_dixx",
+  "account",
+  "dashboard_tab",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Series",
+   "options": "CRM-BB-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_yzvb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "from_opportunity",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "From Opportunity",
+   "options": "Opportunity",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_upzs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_mnvm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Link",
+   "label": "Customer Name",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nBid Submitted\nAwarded\nRejected\nSecurity Returned\nRequest Initiated For Security Bond",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "dashboard_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "more_info",
+   "fieldtype": "Tab Break",
+   "label": "More Info"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_xwfe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_poiu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval: !doc.is_bid_security_declaration || \r\n      (doc.is_bid_security_declaration && \r\n      (doc.status=='Request Initiated For Security Bond' || doc.status=='Awarded' || doc.status=='Bid Submitted'))\r\n",
+   "fieldname": "section_break_kaep",
+   "fieldtype": "Section Break",
+   "label": "Bid Information"
+  },
+  {
+   "fieldname": "column_break_xjsg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "\nPay Order\nBank Guarantee\nDraft"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "reference_number",
+   "fieldtype": "Data",
+   "label": "Reference Number"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks/Notes"
+  },
+  {
+   "fieldname": "column_break_dixx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stage",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Stage",
+   "options": "\nDraft\nCreated\nSubmitted\nCancelled",
+   "read_only": 1
+  },
+  {
+   "default": "Security Deposit Account - IT",
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "label": "Account",
+   "link_filters": "[[\"Account\",\"name\",\"=\",\"Security Deposit Account - IT\"]]",
+   "options": "Account"
+  },
+  {
+   "default": "0",
+   "fieldname": "performance_bond",
+   "fieldtype": "Check",
+   "label": "Performance Bond",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_bid_security_declaration",
+   "fieldtype": "Check",
+   "label": "Is Bid Security Declaration"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "bank",
+   "fieldtype": "Link",
+   "label": "Bank",
+   "link_filters": "[[\"Bank Account\",\"is_company_account\",\"=\",1]]",
+   "options": "Bank Account"
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.is_bid_security_declaration\r\n",
+   "fieldname": "bid_security_declaration_attachment",
+   "fieldtype": "Attach",
+   "label": "Bid Security Declaration"
+  },
+  {
+   "fieldname": "section_break_cidn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "bid_security",
+   "fieldtype": "Attach",
+   "label": "Bid Security"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "bid_security_return",
+   "fieldtype": "Attach",
+   "label": "Bid Security Return"
+  },
+  {
+   "fieldname": "column_break_kwwa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "details_updated",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Details Updated",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "has_security_bond_entry",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Has Security Bond Entry",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "converted_to_performance",
+   "fieldtype": "Check",
+   "label": "Converted To Performance"
+  },
+  {
+   "fieldname": "project_status",
+   "fieldtype": "Select",
+   "label": "Project Status",
+   "options": "\nAwarded\nRejected"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "issuing_date",
+   "fieldtype": "Date",
+   "label": "Issuing Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Tender",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "depends_on": "eval: doc.is_bid_security_declaration",
+   "fieldname": "declaration_posting_date",
+   "fieldtype": "Date",
+   "label": "Declaration Posting Date"
+  },
+  {
+   "depends_on": "eval: doc.is_bid_security_declaration",
+   "fieldname": "declaration_reference_no",
+   "fieldtype": "Data",
+   "label": "Declaration Reference No."
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-09-04 11:37:27.906554",
+ "modified_by": "Administrator",
+ "module": "Custom ERP Next",
+ "name": "Tender",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

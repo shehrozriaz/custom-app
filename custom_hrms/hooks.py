@@ -8,8 +8,8 @@ app_license = "mit"
 
 
 # Apply override after app installation and on boot
-# after_app_install = "custom_hrms.overrides.salary_slip.apply_override"
-# boot_session = "custom_hrms.overrides.salary_slip.apply_override"
+# after_app_install = "custom_hrms.overrides.journal_entry.patch_journal_entry_account_validation"
+# boot_session = "custom_hrms.overrides.journal_entry.patch_journal_entry_account_validation"
 
 # Apps
 # ------------------
@@ -89,7 +89,7 @@ app_license = "mit"
 # ------------
 
 # before_install = "custom_hrms.install.before_install"
-# after_install = "custom_hrms.install.after_install"
+after_install = "custom_hrms.install.after_install"
 
 # Uninstallation
 # ------------
@@ -144,10 +144,8 @@ app_license = "mit"
 # Hook on document methods and events
 
 # doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
+# 	"Journal Entry": {
+# 		"before_validate": "custom_hrms.overrides.journal_entry.ensure_tender_in_reference_type"
 # 	}
 # }
 

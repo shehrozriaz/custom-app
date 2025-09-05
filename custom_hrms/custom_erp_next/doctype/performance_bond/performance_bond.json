@@ -1,0 +1,250 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2025-08-28 16:31:05.268349",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_yzvb",
+  "naming_series",
+  "from_opportunity",
+  "from_bid_security",
+  "status",
+  "column_break_upzs",
+  "customer_name",
+  "has_bid_security",
+  "column_break_mnvm",
+  "project",
+  "section_break_kaep",
+  "column_break_poiu",
+  "amount",
+  "type",
+  "issuing_date",
+  "expiry_date",
+  "column_break_xjsg",
+  "issuing_bank",
+  "reference_number",
+  "attachment",
+  "remarks",
+  "more_info",
+  "company",
+  "stage",
+  "column_break_xwfe",
+  "currency",
+  "column_break_dixx",
+  "account",
+  "dashboard_tab",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Series",
+   "options": "CRM-PB-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_yzvb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "from_opportunity",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "From Opportunity",
+   "options": "Opportunity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "from_bid_security",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "From Bid Security",
+   "options": "Tender",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_upzs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_mnvm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Link",
+   "label": "Customer Name",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nPerformance Bond Initiated\nPerformance Bond Submitted\nSecurity Bond Returned\nPerformance Bond Returned\nRequested Security Bond Return\nRequested Performance Bond Return\nConverted to Performance",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "dashboard_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "more_info",
+   "fieldtype": "Tab Break",
+   "label": "More Info"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_xwfe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_poiu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_kaep",
+   "fieldtype": "Section Break",
+   "label": "Performance Bond Information"
+  },
+  {
+   "fieldname": "column_break_xjsg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "issuing_bank",
+   "fieldtype": "Link",
+   "label": "Issuing Bank",
+   "link_filters": "[[\"Bank Account\",\"is_company_account\",\"=\",1]]",
+   "options": "Bank Account"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount"
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "\nPay Order\nBank Guarantee\nCash Deposit"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "reference_number",
+   "fieldtype": "Data",
+   "label": "Reference Number"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "Attachment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks/Notes"
+  },
+  {
+   "fieldname": "column_break_dixx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stage",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Stage",
+   "options": "\nDraft\nCreated\nSubmitted\nCancelled",
+   "read_only": 1
+  },
+  {
+   "default": "Security Deposit Account - IT",
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "label": "Account",
+   "options": "Account"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_bid_security",
+   "fieldtype": "Check",
+   "label": "Has Bid Security"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Performance Bond",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "issuing_date",
+   "fieldtype": "Date",
+   "label": "Issuing Date"
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-09-05 10:31:19.144130",
+ "modified_by": "Administrator",
+ "module": "Custom ERP Next",
+ "name": "Performance Bond",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
