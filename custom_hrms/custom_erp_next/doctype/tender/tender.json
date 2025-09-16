@@ -142,13 +142,11 @@
    "fieldtype": "Column Break"
   },
   {
-   "allow_on_submit": 1,
    "fieldname": "amount",
    "fieldtype": "Currency",
    "label": "Amount"
   },
   {
-   "allow_on_submit": 1,
    "fieldname": "type",
    "fieldtype": "Select",
    "label": "Type",
@@ -200,7 +198,6 @@
    "label": "Is Bid Security Declaration"
   },
   {
-   "allow_on_submit": 1,
    "fieldname": "bank",
    "fieldtype": "Link",
    "label": "Bank",
@@ -301,7 +298,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-09-04 11:37:27.906554",
+ "modified": "2025-09-16 10:29:39.152327",
  "modified_by": "Administrator",
  "module": "Custom ERP Next",
  "name": "Tender",

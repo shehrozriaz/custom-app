@@ -56,9 +56,16 @@ frappe.ui.form.on("Tender", {
 
     refresh: function(frm) {
         frm.clear_custom_buttons();
+        frm.set_df_property('issuing_date', 'read_only', 1);
+        frm.set_df_property('expiry_date', 'read_only', 1);
+        frm.set_df_property('reference_number', 'read_only', 1);
+        frm.add_custom_button(__('Update Information'), function() {
+            frm.set_df_property('issuing_date', 'read_only', 0);
+            frm.set_df_property('expiry_date', 'read_only', 0);
+            frm.set_df_property('reference_number', 'read_only', 0);
+        }, __('Actions'));
         if (frm.doc.docstatus !== 1) return;
         add_custom_buttons(frm);
-
     }
 });
 
@@ -115,7 +122,7 @@ function add_awarded_status_buttons(frm) {
         }, __('Create'));
     }
 
-    if (!frm.doc.converted_to_performance) {
+    if (!frm.doc.converted_to_performance && !frm.doc.performance_bond) {
         frm.add_custom_button(__('Convert Security to Performance Bond'), function() {
             call_method(frm, "convert_security_to_performance_bond", {},
                 __("Converted to Performance Bond successfully!"));

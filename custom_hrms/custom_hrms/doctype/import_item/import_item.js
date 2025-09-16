@@ -61,8 +61,9 @@ function generate_and_download_csv(data) {
         data.forEach((row) => {
             const values = secondHeader.map((header) => {
                 let value = row[header] || "";
-                if (header === "GST %" && typeof value === "string") {
+                if (header === "GST %" && typeof value === "string" && value.trim() !== "") {
                     value = value.replace(/\s+%$/, "%");
+                    value = `GST I-${value} - IT`;
                 }
                 return `"${value}"`;
             });

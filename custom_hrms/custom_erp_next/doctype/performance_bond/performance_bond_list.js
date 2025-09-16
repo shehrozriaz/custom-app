@@ -30,12 +30,12 @@ const STATUS_INDICATORS = {
     },
     [PerformanceBondStatus.SECURITY_BOND_RETURNED]: {
         label: __("Security Bond Returned"),
-        color: "orange",
+        color: "green",
         filter: "status,=,Security Bond Returned"
     },
     [PerformanceBondStatus.REQUESTED_PERFORMANCE_BOND_RETURN]: {
         label: __("Requested Performance Bond Return"),
-        color: "red",
+        color: "green",
         filter: "status,=,Requested Performance Bond Return"
     },
     [PerformanceBondStatus.PERFORMANCE_BOND_RETURNED]: {
