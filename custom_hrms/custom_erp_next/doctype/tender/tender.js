@@ -13,6 +13,9 @@ const TenderStatus = {
 
 frappe.ui.form.on("Tender", {
     onload: function(frm) {
+        // Log the logged-in user roles to the console
+        console.log("Logged In User Roles Access:", frappe.user_roles);
+
         frm._all_required_detail_fields_filled = function() {
             return (
                 !!frm.doc.amount &&
@@ -117,17 +120,21 @@ function add_custom_buttons(frm) {
 }
 
 function add_awarded_status_buttons(frm) {
-    if (!frm.doc.performance_bond && !frm.doc.converted_to_performance) {
-        frm.add_custom_button(__('Performance Bond'), function() {
-            create_new_document(frm, "Performance Bond", { "from_bid_security": frm.doc.name });
-        }, __('Create'));
-    }
+    frappe.user_roles = frappe.user_roles || [];
+    // Only show these buttons to Sales Manager
+    if (frappe.user_roles.includes("Sales Manager")) {
+        if (!frm.doc.performance_bond && !frm.doc.converted_to_performance) {
+            frm.add_custom_button(__('Performance Bond'), function() {
+                create_new_document(frm, "Performance Bond", { "from_bid_security": frm.doc.name });
+            }, __('Create'));
+        }
 
-    if (!frm.doc.converted_to_performance && !frm.doc.performance_bond) {
-        frm.add_custom_button(__('Convert Security to Performance Bond'), function() {
-            call_method(frm, "convert_security_to_performance_bond", {},
-                __("Converted to Performance Bond successfully!"));
-        }, __('Create'));
+        if (!frm.doc.converted_to_performance && !frm.doc.performance_bond) {
+            frm.add_custom_button(__('Convert Security to Performance Bond'), function() {
+                call_method(frm, "convert_security_to_performance_bond", {},
+                    __("Converted to Performance Bond successfully!"));
+            }, __('Create'));
+        }
     }
 }
 
@@ -139,24 +146,34 @@ function add_performance_bond_button(frm) {
 }
 
 function add_bid_submitted_status_buttons(frm) {
-    frm.add_custom_button(__('Awarded'), function() {
-        confirm_and_update_status(frm, TenderStatus.AWARDED,
-            __('Are you sure you want to mark this tender as Awarded?'),
-            __("Clicked on Awarded"));
-    }, __('Update Status'));
+    frappe.user_roles = frappe.user_roles || [];
+    // Only show these buttons to Sales Manager
+    if (frappe.user_roles.includes("Sales Manager")) {
+        frm.add_custom_button(__('Awarded'), function() {
+            confirm_and_update_status(frm, TenderStatus.AWARDED,
+                __('Are you sure you want to mark this tender as Awarded?'),
+                __("Clicked on Awarded"));
+        }, __('Update Status'));
 
-    frm.add_custom_button(__('Rejected'), function() {
-        confirm_and_update_status(frm, TenderStatus.REJECTED,
-            __('Are you sure you want to mark this tender as Rejected?'),
-            __("Clicked on Rejected"));
-    }, __('Update Status'));
+        frm.add_custom_button(__('Rejected'), function() {
+            confirm_and_update_status(frm, TenderStatus.REJECTED,
+                __('Are you sure you want to mark this tender as Rejected?'),
+                __("Clicked on Rejected"));
+        }, __('Update Status'));
+    }
 }
 
+
+
 function add_bid_security_button(frm) {
-    frm.add_custom_button(__('Bid Security'), function() {
-        call_method(frm, "create_journal_entry", {}, 
-            __("Journal Entry created successfully!"));
-    }).addClass("btn-secondary");
+    frappe.user_roles = frappe.user_roles || [];
+    // Show button only for "Accounts Manager"
+    if (frappe.user_roles.includes("Accounts Manager")) {
+        frm.add_custom_button(__('Bid Security'), function() {
+            call_method(frm, "create_journal_entry", {}, 
+                __("Journal Entry created successfully!"));
+        }).addClass("btn-secondary");
+    }
 }
 
 function add_create_security_bond_button(frm) {

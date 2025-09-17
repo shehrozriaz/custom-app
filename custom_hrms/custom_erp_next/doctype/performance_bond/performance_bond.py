@@ -288,7 +288,7 @@ class PerformanceBond(Document):
 			frappe.throw(f"Error requesting security bond return: {str(e)}")
 
 	@frappe.whitelist()
-	def record_security_bond_return(self) -> Optional[str]:
+	def record_security_bond_return(self, posting_date: Optional[str] = None) -> Optional[str]:
 		"""Record security bond return by creating reversal journal entry"""
 		try:
 			tender_data = self._get_tender_data()
@@ -296,7 +296,7 @@ class PerformanceBond(Document):
 			self._validate_account_company_for_return(tender_data["account"])
 			
 			bank_account = self._get_bank_account_for_tender(tender_data["bank"])
-			journal_entry = self._create_security_bond_return_journal_entry(tender_data, bank_account)
+			journal_entry = self._create_security_bond_return_journal_entry(tender_data, bank_account, posting_date)
 			
 			journal_entry.insert()
 			journal_entry.submit()
@@ -356,11 +356,11 @@ class PerformanceBond(Document):
 		)
 		return bank_accounts[0]["account"] if bank_accounts else bank
 
-	def _create_security_bond_return_journal_entry(self, tender_data: Dict[str, Any], bank_account: str):
+	def _create_security_bond_return_journal_entry(self, tender_data: Dict[str, Any], bank_account: str, posting_date: Optional[str] = None):
 		"""Create journal entry for security bond return"""
 		journal_entry = frappe.new_doc("Journal Entry")
 		journal_entry.company = self.company
-		journal_entry.posting_date = self.posting_date
+		journal_entry.posting_date = posting_date or nowdate()
 		journal_entry.voucher_type = "Journal Entry"
 		journal_entry.user_remark = f"Security Bond Return for Tender {self.from_bid_security}"
 

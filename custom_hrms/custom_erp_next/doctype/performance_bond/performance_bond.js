@@ -14,9 +14,6 @@ const PerformanceBondStatus = {
 
 frappe.ui.form.on("Performance Bond", {
     refresh(frm) {
-        frm.set_df_property('issuing_date', 'read_only', 1);
-        frm.set_df_property('expiry_date', 'read_only', 1);
-        frm.set_df_property('reference_number', 'read_only', 1);
         frm.add_custom_button(__('Update Information'), function() {
             frm.set_df_property('issuing_date', 'read_only', 0);
             frm.set_df_property('expiry_date', 'read_only', 0);
@@ -35,8 +32,12 @@ frappe.ui.form.on("Performance Bond", {
 });
 
 function add_custom_buttons(frm) {
-    // Performance Bond Entry button
-    if (frm.doc.status === PerformanceBondStatus.PERFORMANCE_BOND_INITIATED) {
+    // Only show "Performance Bond Entry" to Accounts Manager
+    frappe.user_roles = frappe.user_roles || [];
+    if (
+        frm.doc.status === PerformanceBondStatus.PERFORMANCE_BOND_INITIATED &&
+        frappe.user_roles.includes("Accounts Manager")
+    ) {
         frm.add_custom_button(__('Performance Bond Entry'), function () {
             call_method(frm, 'create_performance_bond', {
                 docname: frm.doc.name
@@ -44,8 +45,12 @@ function add_custom_buttons(frm) {
         }, __("Create"));
     }
 
-    // Security Bond Return buttons
-    if (frm.doc.has_bid_security === 1 && frm.doc.status === PerformanceBondStatus.PERFORMANCE_BOND_SUBMITTED) {
+    // Only show "Request Security Return" to Sales Manager
+    if (
+        frm.doc.has_bid_security === 1 &&
+        frm.doc.status === PerformanceBondStatus.PERFORMANCE_BOND_SUBMITTED &&
+        frappe.user_roles.includes("Sales Manager")
+    ) {
         frm.add_custom_button(__('Request Security Return'), function () {
             call_method(frm, 'request_security_bond_return', {
                 docname: frm.doc.name
@@ -53,20 +58,24 @@ function add_custom_buttons(frm) {
         }, __("Create"));
     }
 
-    if (frm.doc.status === PerformanceBondStatus.REQUESTED_SECURITY_BOND_RETURN) {
+    // Only show "Record Security Bond Return" to Accounts Manager
+    if (
+        frm.doc.status === PerformanceBondStatus.REQUESTED_SECURITY_BOND_RETURN &&
+        frappe.user_roles.includes("Accounts Manager")
+    ) {
         frm.add_custom_button(__('Record Security Bond Return'), function () {
             frappe.prompt([
-            {
-                fieldname: 'posting_date',
-                label: __('Posting Date'),
-                fieldtype: 'Date',
-                reqd: 1,
-                default: frappe.datetime.get_today()
-            }
+                {
+                    fieldname: 'posting_date',
+                    label: __('Posting Date'),
+                    fieldtype: 'Date',
+                    reqd: 1,
+                    default: frappe.datetime.get_today()
+                }
             ], function(values) {
-            call_method(frm, 'record_security_bond_return', {
-                posting_date: values.posting_date
-            });
+                call_method(frm, 'record_security_bond_return', {
+                    posting_date: values.posting_date
+                });
             }, __('Record Security Bond Return'));
         }, __("Create"));
     }
@@ -77,7 +86,10 @@ function add_custom_buttons(frm) {
         (frm.doc.has_bid_security === 0 && frm.doc.status === PerformanceBondStatus.PERFORMANCE_BOND_SUBMITTED) ||
         frm.doc.status === PerformanceBondStatus.CONVERTED_TO_PERFORMANCE;
 
-    if (showPerformanceBondReturnRequest) {
+    if (
+        showPerformanceBondReturnRequest &&
+        frappe.user_roles.includes("Sales Manager")
+    ) {
         frm.add_custom_button(__('Request Performance Bond Return Entry'), function () {
             call_method(frm, 'request_performance_bond_return_entry', {
                 docname: frm.doc.name
@@ -85,7 +97,11 @@ function add_custom_buttons(frm) {
         }, __("Create"));
     }
 
-    if (frm.doc.status === PerformanceBondStatus.REQUESTED_PERFORMANCE_BOND_RETURN) {
+    // Only show "Record Performance Bond Returned" to Accounts Manager
+    if (
+        frm.doc.status === PerformanceBondStatus.REQUESTED_PERFORMANCE_BOND_RETURN &&
+        frappe.user_roles.includes("Accounts Manager")
+    ) {
         frm.add_custom_button(__('Record Performance Bond Returned'), function () {
             frappe.prompt([
                 {
