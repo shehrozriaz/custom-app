@@ -89,23 +89,52 @@ class PerformanceBond(Document):
 		"""Validate fields required for submission"""
 		if not self.customer_name:
 			frappe.throw("Customer Name is required for submission")
-		
+
+	def on_update_after_submit(self):
+		"""Handle updates after document is submitted"""
+		if self.docstatus == 1:
+			performance_security_log = self.append("performance_security_log_table", {
+						"customer_name": self.customer_name,
+						"amount": self.amount,
+						"type": self.type,
+						"issuing_date": self.issuing_date,
+						"expiry_date": self.expiry_date,
+						"bank": self.issuing_bank,
+						"reference_number": self.reference_number
+					})
+			performance_security_log.db_insert()
 
 	def on_submit(self):
-		"""Handle document submission"""
-		if getattr(self, "from_bid_security", None):
-			converted = frappe.db.get_value("Tender", self.from_bid_security, "converted_to_performance")
-			if converted:
-				self.db_set("status", PerformanceBondStatus.CONVERTED_TO_PERFORMANCE)
-				frappe.db.set_value("Tender", self.from_bid_security, "performance_bond", 1)
-				frappe.msgprint("Status set to 'Converted to Performance' and Tender updated")
-				self.reload()
-				return
-		
-		self._update_status_on_submit()
-		self._update_tender_performance_bond_flag()
-		self._update_tender_conversion_flag()
-		frappe.msgprint("Document Submitted to Finance Team")
+		"""Handle document submission with rollback on error"""
+		try:
+			performance_security_log = self.append("performance_security_log_table", {
+				"customer_name": self.customer_name,
+				"amount": self.amount,
+				"type": self.type,
+				"issuing_date": self.issuing_date,
+				"expiry_date": self.expiry_date,
+				"bank": self.issuing_bank,
+				"reference_number": self.reference_number
+			})
+			performance_security_log.db_insert()
+
+			if getattr(self, "from_bid_security", None):
+				converted = frappe.db.get_value("Tender", self.from_bid_security, "converted_to_performance")
+				if converted:
+					self.db_set("status", PerformanceBondStatus.CONVERTED_TO_PERFORMANCE)
+					frappe.db.set_value("Tender", self.from_bid_security, "performance_bond", 1)
+					frappe.msgprint("Status set to 'Converted to Performance' and Tender updated")
+					self.reload()
+					return
+			
+			self._update_status_on_submit()
+			self._update_tender_performance_bond_flag()
+			self._update_tender_conversion_flag()
+			frappe.msgprint("Document Submitted to Finance Team")
+		except Exception as e:
+			frappe.db.rollback()
+			frappe.log_error(message=traceback.format_exc(), title="PerformanceBond.on_submit Error")
+			frappe.throw(f"An error occurred during submission: {str(e)}")
 
 	def _update_status_on_submit(self):
 		"""Update status when document is submitted"""

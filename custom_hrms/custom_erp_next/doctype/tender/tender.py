@@ -82,8 +82,17 @@ class Tender(Document):
 						frappe.msgprint("Details updated successfully!")
 					self.reload()
 
-
-			
+		bid_security_log = self.append("bid_security_log_table", {
+			"tender": self.name,
+			"customer_name": self.customer_name,
+			"amount": self.amount,
+			"type": self.type,
+			"issuing_date": self.issuing_date,
+			"expiry_date": self.expiry_date,
+			"bank": self.bank,
+			"reference_number": self.reference_number
+		})
+		bid_security_log.db_insert()
 
 	def _validate_customer_name(self):
 		if not self.customer_name:
@@ -364,3 +373,38 @@ class Tender(Document):
 			)
 			frappe.throw(f"Error converting to performance bond: {str(e)}")
 
+
+
+# Email and notification integration
+def send_security_bond_expiry_alerts(doc, method):
+	"""Send email alerts for tenders with security bonds expiring within 30 days"""
+	try:
+		if doc.status == TenderStatus.BID_SUBMITTED and doc.expiry_date:
+			from datetime import datetime, timedelta
+
+			expiry_threshold = datetime.now().date() + timedelta(days=30)
+			if doc.expiry_date <= expiry_threshold:
+				subject = "Bid Security Expiry Alert"
+				message = f"""
+				Dear User,<br><br>
+				The bid security for Tender <b>{doc.name}</b> is set to expire on <b>{doc.expiry_date}</b>.<br>
+				Please take the necessary actions.<br><br>
+				Best Regards,<br>
+				Inara ERP Team
+				"""
+				recipients = [user.email for user in frappe.get_all("User", filters={"enabled": 1}, fields=["email"])]
+				
+				for recipient in recipients:
+					frappe.sendmail(
+						recipients=recipient,
+						subject=subject,
+						message=message,
+						reference_doctype=doc.doctype,
+						reference_name=doc.name
+					)
+				frappe.msgprint(f"Security bond expiry alerts sent to {len(recipients)} users.")
+	except Exception as e:
+		frappe.log_error(
+			message=f"Error sending security bond expiry alerts: {str(e)}",
+			title="Security Bond Expiry Alert Failed"
+		)

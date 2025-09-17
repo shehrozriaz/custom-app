@@ -27,6 +27,8 @@
   "reference_number",
   "attachment",
   "remarks",
+  "section_break_omkn",
+  "performance_security_log_table",
   "more_info",
   "company",
   "stage",
@@ -137,7 +139,6 @@
    "fieldtype": "Column Break"
   },
   {
-   "allow_on_submit": 1,
    "fieldname": "issuing_bank",
    "fieldtype": "Link",
    "label": "Issuing Bank",
@@ -209,21 +210,35 @@
    "search_index": 1
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "issuing_date",
    "fieldtype": "Date",
    "label": "Issuing Date"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "expiry_date",
    "fieldtype": "Date",
    "label": "Expiry Date"
+  },
+  {
+   "fieldname": "section_break_omkn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "performance_security_log_table",
+   "fieldtype": "Table",
+   "label": "Performance Security Log",
+   "options": "Performance Security Log",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-09-05 10:31:19.144130",
+ "modified": "2025-09-16 17:42:39.760118",
  "modified_by": "Administrator",
  "module": "Custom ERP Next",
  "name": "Performance Bond",

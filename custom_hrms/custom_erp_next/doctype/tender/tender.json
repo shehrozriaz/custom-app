@@ -32,6 +32,8 @@
   "bid_security_return",
   "column_break_kwwa",
   "remarks",
+  "section_break_qubg",
+  "bid_security_log_table",
   "more_info",
   "company",
   "stage",
@@ -42,10 +44,10 @@
   "currency",
   "performance_bond",
   "details_updated",
+  "amended_from",
   "column_break_dixx",
   "account",
-  "dashboard_tab",
-  "amended_from"
+  "dashboard_tab"
  ],
  "fields": [
   {
@@ -292,13 +294,25 @@
    "fieldname": "declaration_reference_no",
    "fieldtype": "Data",
    "label": "Declaration Reference No."
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "bid_security_log_table",
+   "fieldtype": "Table",
+   "label": "Bid Security Log",
+   "options": "Bid Security Log",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_qubg",
+   "fieldtype": "Section Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-09-16 10:29:39.152327",
+ "modified": "2025-09-16 15:21:26.495626",
  "modified_by": "Administrator",
  "module": "Custom ERP Next",
  "name": "Tender",

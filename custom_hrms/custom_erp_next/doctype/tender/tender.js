@@ -56,16 +56,17 @@ frappe.ui.form.on("Tender", {
 
     refresh: function(frm) {
         frm.clear_custom_buttons();
-        frm.set_df_property('issuing_date', 'read_only', 1);
-        frm.set_df_property('expiry_date', 'read_only', 1);
-        frm.set_df_property('reference_number', 'read_only', 1);
-        frm.add_custom_button(__('Update Information'), function() {
+        if (frm.doc.docstatus === 1) {
+            frm.set_df_property('issuing_date', 'read_only', 1);
+            frm.set_df_property('expiry_date', 'read_only', 1);
+            frm.set_df_property('reference_number', 'read_only', 1);
+            frm.add_custom_button(__('Update Information'), function() {
             frm.set_df_property('issuing_date', 'read_only', 0);
             frm.set_df_property('expiry_date', 'read_only', 0);
             frm.set_df_property('reference_number', 'read_only', 0);
-        }, __('Actions'));
-        if (frm.doc.docstatus !== 1) return;
-        add_custom_buttons(frm);
+            }, __('Actions'));
+            add_custom_buttons(frm);
+        }
     }
 });
 
