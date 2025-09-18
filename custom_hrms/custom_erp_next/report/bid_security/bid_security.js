@@ -42,6 +42,12 @@ filters: [
 		options: "Project",
 		width: "100px",
 	},
+	{
+		fieldname: "reference_number",
+		label: __("Reference Number"),
+		fieldtype: "Data",
+		width: "120px",
+	},
 ],
 
 formatter: function(value, row, column, data, default_formatter) {

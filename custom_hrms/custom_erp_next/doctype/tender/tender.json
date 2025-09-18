@@ -10,13 +10,13 @@
   "naming_series",
   "from_opportunity",
   "status",
+  "declaration_posting_date",
   "column_break_upzs",
   "customer_name",
   "is_bid_security_declaration",
-  "declaration_posting_date",
+  "declaration_reference_no",
   "column_break_mnvm",
   "project",
-  "declaration_reference_no",
   "section_break_kaep",
   "column_break_poiu",
   "amount",
@@ -28,7 +28,7 @@
   "reference_number",
   "section_break_cidn",
   "bid_security_declaration_attachment",
-  "bid_security",
+  "bid_security_attachment",
   "bid_security_return",
   "column_break_kwwa",
   "remarks",
@@ -144,21 +144,25 @@
    "fieldtype": "Column Break"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "amount",
    "fieldtype": "Currency",
    "label": "Amount"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "type",
    "fieldtype": "Select",
    "label": "Type",
+   "mandatory_depends_on": "eval:!doc.is_bid_security_declaration",
    "options": "\nPay Order\nBank Guarantee\nDraft"
   },
   {
    "allow_on_submit": 1,
    "fieldname": "reference_number",
    "fieldtype": "Data",
-   "label": "Reference Number"
+   "label": "Reference Number",
+   "mandatory_depends_on": "eval:!doc.is_bid_security_declaration\r\n"
   },
   {
    "allow_on_submit": 1,
@@ -200,10 +204,12 @@
    "label": "Is Bid Security Declaration"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "bank",
    "fieldtype": "Link",
    "label": "Bank",
    "link_filters": "[[\"Bank Account\",\"is_company_account\",\"=\",1]]",
+   "mandatory_depends_on": "eval:!doc.is_bid_security_declaration",
    "options": "Bank Account"
   },
   {
@@ -215,13 +221,8 @@
   },
   {
    "fieldname": "section_break_cidn",
-   "fieldtype": "Section Break"
-  },
-  {
-   "allow_on_submit": 1,
-   "fieldname": "bid_security",
-   "fieldtype": "Attach",
-   "label": "Bid Security"
+   "fieldtype": "Section Break",
+   "label": "Attachments & Notes"
   },
   {
    "allow_on_submit": 1,
@@ -265,13 +266,15 @@
    "allow_on_submit": 1,
    "fieldname": "issuing_date",
    "fieldtype": "Date",
-   "label": "Issuing Date"
+   "label": "Issuing Date",
+   "mandatory_depends_on": "eval:!doc.is_bid_security_declaration"
   },
   {
    "allow_on_submit": 1,
    "fieldname": "expiry_date",
    "fieldtype": "Date",
-   "label": "Expiry Date"
+   "label": "Expiry Date",
+   "mandatory_depends_on": "eval:!doc.is_bid_security_declaration"
   },
   {
    "fieldname": "amended_from",
@@ -287,13 +290,15 @@
    "depends_on": "eval: doc.is_bid_security_declaration",
    "fieldname": "declaration_posting_date",
    "fieldtype": "Date",
-   "label": "Declaration Posting Date"
+   "label": "Declaration Posting Date",
+   "mandatory_depends_on": "eval:doc.is_bid_security_declaration\r\n"
   },
   {
    "depends_on": "eval: doc.is_bid_security_declaration",
    "fieldname": "declaration_reference_no",
    "fieldtype": "Data",
-   "label": "Declaration Reference No."
+   "label": "Declaration Reference No.",
+   "mandatory_depends_on": "eval:doc.is_bid_security_declaration\r\n"
   },
   {
    "allow_on_submit": 1,
@@ -306,13 +311,20 @@
   {
    "fieldname": "section_break_qubg",
    "fieldtype": "Section Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "bid_security_attachment",
+   "fieldtype": "Attach",
+   "label": "Bid Security",
+   "mandatory_depends_on": "eval:!doc.is_bid_security_declaration"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-09-16 15:21:26.495626",
+ "modified": "2025-09-18 11:59:35.759646",
  "modified_by": "Administrator",
  "module": "Custom ERP Next",
  "name": "Tender",

@@ -59,8 +59,10 @@ class Tender(Document):
 
 	def before_submit(self):
 		self._validate_customer_name()
-		self._validate_bid_security_fields()
-
+		if self.is_bid_security_declaration:
+			return
+		self._create_bid_security_log_entry()
+		
 	def on_update_after_submit(self):
 		if self.docstatus == 1:
 			if self.is_bid_security_declaration:
@@ -82,34 +84,11 @@ class Tender(Document):
 						frappe.msgprint("Details updated successfully!")
 					self.reload()
 
-		bid_security_log = self.append("bid_security_log_table", {
-			"tender": self.name,
-			"customer_name": self.customer_name,
-			"amount": self.amount,
-			"type": self.type,
-			"issuing_date": self.issuing_date,
-			"expiry_date": self.expiry_date,
-			"bank": self.bank,
-			"reference_number": self.reference_number
-		})
-		bid_security_log.db_insert()
+		self._create_bid_security_log_entry()
 
 	def _validate_customer_name(self):
 		if not self.customer_name:
 			frappe.throw("Customer Name is required.")
-
-	def _validate_bid_security_fields(self):
-		if self.is_bid_security_declaration:
-			required_fields = ["declaration_posting_date", "declaration_reference_no"]
-			missing = [f for f in required_fields if not self.get(f)]
-			if missing:
-				frappe.throw(f"Please fill all required fields for bid security declaration: {', '.join(missing)}")
-			
-		if not self.is_bid_security_declaration:
-			required_fields = ["amount", "type", "issuing_date","expiry_date", "bank", "reference_number"]
-			missing = [f for f in required_fields if not self.get(f)]
-			if missing:
-				frappe.throw(f"Please fill all required fields: {', '.join(missing)}")
 
 	def _validate_journal_entry_requirements(self):
 		validations = [
@@ -373,6 +352,21 @@ class Tender(Document):
 			)
 			frappe.throw(f"Error converting to performance bond: {str(e)}")
 
+
+	def _create_bid_security_log_entry(self):
+		"""Create and insert a bid security log entry"""
+		bid_security_log = self.append("bid_security_log_table", {
+			"tender": self.name,
+			"customer_name": self.customer_name,
+			"amount": self.amount,
+			"type": self.type,
+			"issuing_date": self.issuing_date,
+			"expiry_date": self.expiry_date,
+			"bank": self.bank,
+			"reference_number": self.reference_number,
+			"bid_security_attachment": self.bid_security_attachment  # <-- use correct field name
+		})
+		bid_security_log.db_insert()
 
 
 # Email and notification integration

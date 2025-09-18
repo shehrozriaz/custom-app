@@ -18,6 +18,7 @@ def get_columns():
         {"label": "Customer Name", "fieldname": "customer_name", "fieldtype": "Data", "width": 180},
         {"label": "Project", "fieldname": "project", "fieldtype": "Data", "width": 150},
         {"label": "Bid Declaration Date", "fieldname": "declaration_posting_date", "fieldtype": "Date", "width": 140},
+        {"label": "Reference Number", "fieldname": "reference_number", "fieldtype": "Data", "width": 160},
         {"label": "Issuing Date", "fieldname": "issuing_date", "fieldtype": "Date", "width": 120},
         {"label": "Expiry Date", "fieldname": "expiry_date", "fieldtype": "Date", "width": 120},
         {"label": "Declaration", "fieldname": "is_bid_security_declaration", "fieldtype": "Data", "width": 120},
@@ -30,6 +31,7 @@ def get_columns():
         {"label": "Expired", "fieldname": "status", "fieldtype": "Data", "width": 100},
         {"label": "Project Status", "fieldname": "project_status", "fieldtype": "Data", "width": 140},
         {"label": "Converted to Performance Bond", "fieldname": "converted_to_performance", "fieldtype": "Data", "width": 180},
+        
     ]
 
 
@@ -55,6 +57,9 @@ def get_data(filters=None):
 
     if filters.get("currency"):
         tender_filters["currency"] = filters["currency"]
+    
+    if filters.get("reference_number"):
+        tender_filters["reference_number"] = filters["reference_number"]
 
     # Fetch tenders based on filters
     tenders = frappe.get_all(
@@ -70,7 +75,8 @@ def get_data(filters=None):
             "is_bid_security_declaration",
             "declaration_posting_date",
             "project_status",
-            "converted_to_performance"
+            "converted_to_performance",
+            "reference_number"
         ],
         filters=tender_filters,
         order_by="expiry_date asc"
@@ -95,6 +101,7 @@ def get_data(filters=None):
             "name": tender["name"],
             "customer_name": tender.get("customer_name"),
             "project": tender.get("project"),
+            "reference_number": tender.get("reference_number"),
             "issuing_date": tender.get("issuing_date"),
             "declaration_posting_date": tender.get("declaration_posting_date"),
             "expiry_date": expiry_date,

@@ -120,6 +120,15 @@ class PerformanceBond(Document):
 
 			if getattr(self, "from_bid_security", None):
 				converted = frappe.db.get_value("Tender", self.from_bid_security, "converted_to_performance")
+				if converted == 0:
+					missing_fields = []
+					for field in ["amount", "type", "issuing_date", "expiry_date", "issuing_bank", "reference_number"]:
+						if not self.get(field):
+							label = frappe.get_meta(self.doctype).get_label(field)
+							missing_fields.append(label)
+					if missing_fields:
+						frappe.throw(f"Required Fields are: {', '.join(missing_fields)}")
+
 				if converted:
 					self.db_set("status", PerformanceBondStatus.CONVERTED_TO_PERFORMANCE)
 					frappe.db.set_value("Tender", self.from_bid_security, "performance_bond", 1)

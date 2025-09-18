@@ -8,7 +8,8 @@ const PerformanceBondStatus = {
     REQUESTED_SECURITY_BOND_RETURN: "Requested Security Bond Return",
     SECURITY_BOND_RETURNED: "Security Bond Returned",
     REQUESTED_PERFORMANCE_BOND_RETURN: "Requested Performance Bond Return",
-    PERFORMANCE_BOND_RETURNED: "Performance Bond Returned"
+    PERFORMANCE_BOND_RETURNED: "Performance Bond Returned",
+    CONVERTED_TO_PERFORMANCE: "Converted to Performance"
 };
 
 // Status indicator mappings
@@ -42,6 +43,11 @@ const STATUS_INDICATORS = {
         label: __("Performance Bond Returned"),
         color: "purple",
         filter: "status,=,Performance Bond Returned"
+    },
+    [PerformanceBondStatus.CONVERTED_TO_PERFORMANCE]: {
+        label: __("Converted to Performance"),
+        color: "orange",
+        filter: "status,=,Converted to Performance"
     }
 };
 

@@ -59,10 +59,29 @@ frappe.ui.form.on("Tender", {
 
     refresh: function(frm) {
         frm.clear_custom_buttons();
+        // if (frm.doc.status === "Request Initiated For Security Bond") {
+        //     frm.set_df_property('amount', 'read_only', 1);
+        //     frm.set_df_property('amount', 'allow_on_submit', 0);
+        //     frm.set_df_property('type', 'read_only', 1);
+        //     frm.set_df_property('type', 'allow_on_submit', 0);
+        //     frm.set_df_property('issuing_date', 'read_only', 1);
+        //     frm.set_df_property('issuing_date', 'allow_on_submit', 0);
+        //     frm.set_df_property('expiry_date', 'read_only', 1);
+        //     frm.set_df_property('expiry_date', 'allow_on_submit', 0);
+        //     frm.set_df_property('reference_number', 'read_only', 1);
+        //     frm.set_df_property('reference_number', 'allow_on_submit', 0);
+        //     frm.set_df_property('bank', 'read_only', 1);
+        //     frm.set_df_property('bank', 'allow_on_submit', 0);
+        // }
         if (frm.doc.docstatus === 1) {
             frm.set_df_property('issuing_date', 'read_only', 1);
             frm.set_df_property('expiry_date', 'read_only', 1);
             frm.set_df_property('reference_number', 'read_only', 1);
+            frm.set_df_property('bank', 'read_only', 1);
+            frm.set_df_property('amount', 'read_only', 1);
+            frm.set_df_property('type', 'read_only', 1);
+            //
+            frm.set_df_property('', 'read_only', 1);
             frm.add_custom_button(__('Update Information'), function() {
             frm.set_df_property('issuing_date', 'read_only', 0);
             frm.set_df_property('expiry_date', 'read_only', 0);
@@ -70,7 +89,20 @@ frappe.ui.form.on("Tender", {
             }, __('Actions'));
             add_custom_buttons(frm);
         }
-    }
+        if (frm.doc.status === TenderStatus.REQUEST_INITIATED_FOR_SECURITY_BOND && !frm.details_updated) {
+            ['amount','type', 'issuing_date', 'expiry_date', 'reference_number', 'bank'].forEach(field => {
+            frm.set_df_property(field, 'read_only', 0);
+            frm.set_df_property(field, 'allow_on_submit', 1);
+            frm.set_df_property(field, 'reqd', 1);
+            
+            });
+        }
+        
+    },
+
+  
+
+
 });
 
 
@@ -120,25 +152,32 @@ function add_custom_buttons(frm) {
 }
 
 function add_awarded_status_buttons(frm) {
-    frappe.user_roles = frappe.user_roles || [];
     // Only show these buttons to Sales Manager
-    if (frappe.user_roles.includes("Sales Manager")) {
-        if (!frm.doc.performance_bond && !frm.doc.converted_to_performance) {
-            frm.add_custom_button(__('Performance Bond'), function() {
-                create_new_document(frm, "Performance Bond", { "from_bid_security": frm.doc.name });
-            }, __('Create'));
-        }
+    if (
+        frm.doc.status === TenderStatus.REJECTED ||
+        frm.doc.status === TenderStatus.REQUEST_INITIATED_FOR_SECURITY_BOND
+    ) return; // Do not show if Rejected or Request Initiated For Security Bond
 
-        if (!frm.doc.converted_to_performance && !frm.doc.performance_bond) {
-            frm.add_custom_button(__('Convert Security to Performance Bond'), function() {
-                call_method(frm, "convert_security_to_performance_bond", {},
-                    __("Converted to Performance Bond successfully!"));
-            }, __('Create'));
-        }
+    if (!frm.doc.performance_bond && !frm.doc.converted_to_performance ) {
+        frm.add_custom_button(__('Performance Bond'), function() {
+            create_new_document(frm, "Performance Bond", { "from_bid_security": frm.doc.name });
+        }, __('Create'));
     }
+
+    if (!frm.doc.converted_to_performance && !frm.doc.performance_bond) {
+        frm.add_custom_button(__('Convert Security to Performance Bond'), function() {
+            call_method(frm, "convert_security_to_performance_bond", {},
+                __("Converted to Performance Bond successfully!"));
+        }, __('Create'));
+    }
+    
 }
 
 function add_performance_bond_button(frm) {
+    if (
+        frm.doc.status === TenderStatus.REJECTED ||
+        frm.doc.status === TenderStatus.REQUEST_INITIATED_FOR_SECURITY_BOND
+    ) return; // Do not show if Rejected or Request Initiated For Security Bond
     if(!frm.doc.performance_bond)
         frm.add_custom_button(__('Performance Bond'), function() {
             create_new_document(frm, "Performance Bond", { "from_bid_security": frm.doc.name });
@@ -146,9 +185,7 @@ function add_performance_bond_button(frm) {
 }
 
 function add_bid_submitted_status_buttons(frm) {
-    frappe.user_roles = frappe.user_roles || [];
     // Only show these buttons to Sales Manager
-    if (frappe.user_roles.includes("Sales Manager")) {
         frm.add_custom_button(__('Awarded'), function() {
             confirm_and_update_status(frm, TenderStatus.AWARDED,
                 __('Are you sure you want to mark this tender as Awarded?'),
@@ -160,20 +197,17 @@ function add_bid_submitted_status_buttons(frm) {
                 __('Are you sure you want to mark this tender as Rejected?'),
                 __("Clicked on Rejected"));
         }, __('Update Status'));
-    }
+    
 }
 
 
 
 function add_bid_security_button(frm) {
-    frappe.user_roles = frappe.user_roles || [];
     // Show button only for "Accounts Manager"
-    if (frappe.user_roles.includes("Accounts Manager")) {
         frm.add_custom_button(__('Bid Security'), function() {
             call_method(frm, "create_journal_entry", {}, 
                 __("Journal Entry created successfully!"));
         }).addClass("btn-secondary");
-    }
 }
 
 function add_create_security_bond_button(frm) {
@@ -277,3 +311,9 @@ function show_error_message(message) {
         indicator: "red"
     });
 }
+
+// // Helper function for standardized role checking
+// function has_role(role) {
+//     frappe.user_roles = frappe.user_roles || [];
+//     return frappe.user_roles.includes(role);
+// }
