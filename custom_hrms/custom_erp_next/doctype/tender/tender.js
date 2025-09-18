@@ -13,8 +13,7 @@ const TenderStatus = {
 
 frappe.ui.form.on("Tender", {
     onload: function(frm) {
-        // Log the logged-in user roles to the console
-        console.log("Logged In User Roles Access:", frappe.user_roles);
+        // console.log("Logged In User Roles Access:", frappe.user_roles);
 
         frm._all_required_detail_fields_filled = function() {
             return (
@@ -59,20 +58,18 @@ frappe.ui.form.on("Tender", {
 
     refresh: function(frm) {
         frm.clear_custom_buttons();
-        // if (frm.doc.status === "Request Initiated For Security Bond") {
-        //     frm.set_df_property('amount', 'read_only', 1);
-        //     frm.set_df_property('amount', 'allow_on_submit', 0);
-        //     frm.set_df_property('type', 'read_only', 1);
-        //     frm.set_df_property('type', 'allow_on_submit', 0);
-        //     frm.set_df_property('issuing_date', 'read_only', 1);
-        //     frm.set_df_property('issuing_date', 'allow_on_submit', 0);
-        //     frm.set_df_property('expiry_date', 'read_only', 1);
-        //     frm.set_df_property('expiry_date', 'allow_on_submit', 0);
-        //     frm.set_df_property('reference_number', 'read_only', 1);
-        //     frm.set_df_property('reference_number', 'allow_on_submit', 0);
-        //     frm.set_df_property('bank', 'read_only', 1);
-        //     frm.set_df_property('bank', 'allow_on_submit', 0);
-        // }
+
+        if (
+            frm.doc.status === "Awarded" &&
+            !frm.doc.performance_bond
+        ) {
+            frm.add_custom_button(__('Performance Bond'), function() {
+                create_new_document(frm, "Performance Bond", {
+                    from_bid_security: frm.doc.name
+                });
+            }, __('Create'));
+        }
+       
         if (frm.doc.docstatus === 1) {
             frm.set_df_property('issuing_date', 'read_only', 1);
             frm.set_df_property('expiry_date', 'read_only', 1);
@@ -113,17 +110,18 @@ function add_custom_buttons(frm) {
     if (frm.doc.status === TenderStatus.SECURITY_RETURNED) return;
 
     // Performance Bond button for bid security declaration (non-specific statuses)
-    if (should_show_performance_bond_button(frm)) {
-        add_performance_bond_button(frm);
-    }
+    
 
     // Buttons for "Awarded" status
     if (frm.doc.status === TenderStatus.AWARDED) {
         add_awarded_status_buttons(frm);
         return; // Prevent other buttons
     }
+    
 
-   
+    // if (should_show_performance_bond_button(frm)) {
+    //     add_performance_bond_button(frm);
+    // }
 
     // Status update buttons for "Bid Submitted"
     if (frm.doc.status === TenderStatus.BID_SUBMITTED) {
@@ -158,11 +156,11 @@ function add_awarded_status_buttons(frm) {
         frm.doc.status === TenderStatus.REQUEST_INITIATED_FOR_SECURITY_BOND
     ) return; // Do not show if Rejected or Request Initiated For Security Bond
 
-    if (!frm.doc.performance_bond && !frm.doc.converted_to_performance ) {
-        frm.add_custom_button(__('Performance Bond'), function() {
-            create_new_document(frm, "Performance Bond", { "from_bid_security": frm.doc.name });
-        }, __('Create'));
-    }
+    // if (!frm.doc.performance_bond && !frm.doc.converted_to_performance ) {
+    //     frm.add_custom_button(__('Performance Bond'), function() {
+    //         create_new_document(frm, "Performance Bond", { "from_bid_security": frm.doc.name });
+    //     }, __('Create'));
+    // }
 
     if (!frm.doc.converted_to_performance && !frm.doc.performance_bond) {
         frm.add_custom_button(__('Convert Security to Performance Bond'), function() {
@@ -241,11 +239,12 @@ function add_security_refund_button(frm) {
 }
 
 // Condition Helper Functions
-function should_show_performance_bond_button(frm) {
-    return (
-        frm.doc.is_bid_security_declaration 
-    );
-}
+// function should_show_performance_bond_button(frm) {
+//     return (     
+//         frm.doc.is_bid_security_declaration &&
+//         frm.doc.status === TenderStatus.AWARDED
+//     );
+// }
 
 function should_show_bid_security_button(frm) {
     return (
