@@ -1,0 +1,330 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2025-09-19 22:26:11.688997",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "opportunity",
+  "bid_declaration",
+  "column_break_iwhy",
+  "customer",
+  "column_break_qjpp",
+  "project",
+  "section_break_rryz",
+  "declaration_date",
+  "declaration_reference_no",
+  "declaration_attachment",
+  "column_break_hyxb",
+  "declaration_remarks_notes",
+  "section_break_vetd",
+  "currency",
+  "column_break_qmoa",
+  "company",
+  "bid_security_information_section",
+  "amount",
+  "type",
+  "bank",
+  "issuing_date",
+  "expiry_date",
+  "column_break_dlkq",
+  "security_reference_number",
+  "bid_security_attachment",
+  "bid_security_remarks_notes",
+  "total_section",
+  "column_break_flxt",
+  "column_break_qckh",
+  "grand_total_company_currency",
+  "in_words_company_currency",
+  "section_break_huzt",
+  "bid_security_log",
+  "information_tab",
+  "status",
+  "account",
+  "column_break_bebb",
+  "state",
+  "column_break_comr",
+  "declaration_to_security",
+  "amended_from",
+  "dashboard_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Naming Series",
+   "options": "CRM-BS-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_iwhy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_qjpp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "opportunity",
+   "fieldtype": "Link",
+   "label": "Opportunity",
+   "options": "Opportunity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "default": "0",
+   "fieldname": "bid_declaration",
+   "fieldtype": "Check",
+   "label": "Bid Declaration"
+  },
+  {
+   "depends_on": "eval:doc.bid_declaration == 1",
+   "fieldname": "section_break_rryz",
+   "fieldtype": "Section Break",
+   "label": "Declaration Information"
+  },
+  {
+   "fieldname": "declaration_date",
+   "fieldtype": "Date",
+   "label": "Declaration Date",
+   "mandatory_depends_on": "eval:doc.bid_declaration == 1"
+  },
+  {
+   "fieldname": "declaration_reference_no",
+   "fieldtype": "Data",
+   "label": "Declaration Reference No.",
+   "mandatory_depends_on": "eval:doc.bid_declaration == 1"
+  },
+  {
+   "fieldname": "declaration_attachment",
+   "fieldtype": "Attach",
+   "label": "Declaration Attachment",
+   "mandatory_depends_on": "eval:doc.bid_declaration == 1"
+  },
+  {
+   "fieldname": "column_break_hyxb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "declaration_remarks_notes",
+   "fieldtype": "Small Text",
+   "label": "Remarks / Notes"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_vetd",
+   "fieldtype": "Section Break",
+   "label": "Accounting Dimensions"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_qmoa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bid_security_information_section",
+   "fieldtype": "Section Break",
+   "label": "Bid Security Information"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "amount",
+   "fieldtype": "Int",
+   "label": "Amount"
+  },
+  {
+   "fieldname": "column_break_dlkq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "\nBank Draft\nPay Order"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "issuing_date",
+   "fieldtype": "Date",
+   "label": "Issuing Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "bank",
+   "fieldtype": "Link",
+   "label": "Bank",
+   "link_filters": "[[\"Bank Account\",\"is_company_account\",\"=\",1]]",
+   "options": "Bank Account"
+  },
+  {
+   "fieldname": "bid_security_remarks_notes",
+   "fieldtype": "Small Text",
+   "label": "Remarks / Notes"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "bid_security_attachment",
+   "fieldtype": "Attach",
+   "label": "Bid Security Attachment"
+  },
+  {
+   "fieldname": "total_section",
+   "fieldtype": "Section Break",
+   "label": "Total"
+  },
+  {
+   "fieldname": "column_break_flxt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_qckh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "grand_total_company_currency",
+   "fieldtype": "Currency",
+   "label": "Grand Total (Company Currency)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "in_words_company_currency",
+   "fieldtype": "Small Text",
+   "label": "In Words (Company Currency)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "information_tab",
+   "fieldtype": "Tab Break",
+   "label": "Information"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nAwarded\nRejected"
+  },
+  {
+   "fieldname": "column_break_bebb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_comr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "declaration_to_security",
+   "fieldtype": "Check",
+   "label": "Declaration to Security"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "label": "State"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "security_reference_number",
+   "fieldtype": "Data",
+   "label": "Security Reference Number"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Bid Security",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Security Deposit Account - IT",
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "label": "Account",
+   "link_filters": "[[\"Account\",\"name\",\"=\",\"Security Deposit Account - IT\"]]",
+   "options": "Account"
+  },
+  {
+   "fieldname": "section_break_huzt",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "bid_security_log",
+   "fieldtype": "Table",
+   "label": "Bid Security Log",
+   "options": "Bid Security Log"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "dashboard_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-09-21 00:00:22.473215",
+ "modified_by": "Administrator",
+ "module": "Custom ERP Next",
+ "name": "Bid Security",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

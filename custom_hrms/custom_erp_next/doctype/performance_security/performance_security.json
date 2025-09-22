@@ -1,0 +1,299 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2025-09-21 11:04:03.458631",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "more_information_tab",
+  "details_section",
+  "naming_series",
+  "opportunity",
+  "column_break_zalp",
+  "customer",
+  "project",
+  "column_break_vlkx",
+  "converted_from_security",
+  "bid_security",
+  "amended_from",
+  "accounting_dimensions_section",
+  "currency",
+  "column_break_mfhg",
+  "company",
+  "security_information_section",
+  "amount",
+  "type",
+  "bank",
+  "issuing_date",
+  "expiry_date",
+  "column_break_mnpf",
+  "security_reference_number",
+  "security_attachment",
+  "remarks__notes",
+  "total_section",
+  "column_break_hgrl",
+  "column_break_bavo",
+  "total",
+  "in_words",
+  "section_break_guxk",
+  "perormance_security",
+  "tab_2_tab",
+  "account",
+  "column_break_gbac",
+  "state",
+  "dashboard_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Performance Security",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "more_information_tab",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "column_break_zalp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_vlkx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Naming Series",
+   "options": "CRM-PS-.YYYY.-",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "opportunity",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Opportunity",
+   "options": "Opportunity",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "converted_from_security",
+   "fieldtype": "Check",
+   "label": "Converted from Security",
+   "read_only": 1
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "accounting_dimensions_section",
+   "fieldtype": "Section Break",
+   "label": "Accounting Dimensions"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_mfhg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "security_information_section",
+   "fieldtype": "Section Break",
+   "label": "Security Information"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_mnpf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "\nPay Order\nBank Draft",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bank",
+   "fieldtype": "Link",
+   "label": "Bank",
+   "link_filters": "[[\"Bank Account\",\"is_company_account\",\"=\",1]]",
+   "options": "Bank Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "issuing_date",
+   "fieldtype": "Date",
+   "label": "Issuing Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "security_reference_number",
+   "fieldtype": "Data",
+   "label": "Security Reference Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "security_attachment",
+   "fieldtype": "Attach",
+   "label": "Security Attachment",
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "remarks__notes",
+   "fieldtype": "Small Text",
+   "label": "Remarks / Notes"
+  },
+  {
+   "fieldname": "tab_2_tab",
+   "fieldtype": "Tab Break",
+   "label": "Information"
+  },
+  {
+   "default": "Security Deposit Account - IT",
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "label": "Account",
+   "link_filters": "[[\"Account\",\"name\",\"=\",\"Security Deposit Account - IT\"]]",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_gbac",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "label": "State"
+  },
+  {
+   "fieldname": "total_section",
+   "fieldtype": "Section Break",
+   "label": "Total"
+  },
+  {
+   "fieldname": "column_break_hgrl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_bavo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Data",
+   "label": "Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "in_words",
+   "fieldtype": "Data",
+   "label": "In Words",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_guxk",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "perormance_security",
+   "fieldtype": "Table",
+   "label": "Perormance Security",
+   "options": "Performance Security Log",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bid_security",
+   "fieldtype": "Link",
+   "label": "Bid Security",
+   "options": "Bid Security",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "dashboard_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-09-21 13:17:09.604293",
+ "modified_by": "Administrator",
+ "module": "Custom ERP Next",
+ "name": "Performance Security",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

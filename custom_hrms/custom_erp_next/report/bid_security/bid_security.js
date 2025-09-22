@@ -5,8 +5,8 @@ frappe.query_reports["Bid Security"] = {
 	
 filters: [
 	{
-		fieldname: "from_opportunity",
-		label: __("From Opportunity"),
+		fieldname: "opportunity",
+		label: __("Opportunity"),
 		fieldtype: "Link",
 		options: "Opportunity",
 		width: "120px",
@@ -20,7 +20,7 @@ filters: [
 		width: "50px",
 	},
 	{
-		fieldname: "customer_name",
+		fieldname: "customer",
 		label: __("Customer"),
 		fieldtype: "Link",
 		options: "Customer",
@@ -43,8 +43,14 @@ filters: [
 		width: "100px",
 	},
 	{
-		fieldname: "reference_number",
-		label: __("Reference Number"),
+		fieldname: "declaration_reference_no",
+		label: __("Declaration Reference No."),
+		fieldtype: "Data",
+		width: "120px",
+	},
+	{
+		fieldname: "security_reference_number",
+		label: __("Security Reference Number"),
 		fieldtype: "Data",
 		width: "120px",
 	},
