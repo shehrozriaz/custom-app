@@ -185,13 +185,26 @@ class BidSecurity(Document):
 			frappe.msgprint(f"Journal Entry {journal_entry.name} created and submitted successfully")
 			return journal_entry.name
 
+		except frappe.PermissionError as perm_error:
+			frappe.throw(
+				f"Permission denied: You don't have sufficient permissions to create Journal Entry" )
+		except frappe.ValidationError as val_error:
+			frappe.throw(f"Validation Error: {str(val_error)}")
 		except Exception as e:
+			error_message = str(e)
+			
+			if any(keyword in error_message.lower() for keyword in ['permission', 'not allowed', 'access denied', 'insufficient']):
+				frappe.throw(
+					f"Permission Error: You don't have sufficient permissions to create Journal Entry. "
+					f"Please contact your system administrator. Error: {error_message}"
+				)
+			
 			error_trace = traceback.format_exc()
 			frappe.log_error(
 				message=error_trace, 
 				title="Tender: Journal Entry Creation Failed"
 			)
-			frappe.throw(f"Error creating Journal Entry: {str(e)}")
+			frappe.throw(f"Error creating Journal Entry: {error_message}")
 
 	def _find_original_journal_entry(self) -> Optional[str]:
 		"""Find the original journal entry for this tender"""

@@ -5,42 +5,60 @@ frappe.ui.form.on("Performance Security", {
 	refresh(frm) {
 
         if (frm.doc.docstatus === 1 && !frm.doc.state && !frm.doc.bid_security) {
-            frm.add_custom_button(__('Submit Entry'), function() {
-				call_method(frm, "create_security_entry", {}, 
-				__("Bid Security Entry created successfully!"));
-			}).addClass("btn-secondary");
+            const allowed_roles = ["Accounts Manager", "System Manager"];
+            const user_has_access = allowed_roles.some(role => frappe.user_roles.includes(role));
+            if (user_has_access) {
+                frm.add_custom_button(__('Submit Entry'), function() {
+                    call_method(frm, "create_security_entry", {}, 
+                    __("Bid Security Entry created successfully!"));
+                }).addClass("btn-secondary");
+            }
         }
 
         if (frm.doc.docstatus === 1 && !frm.doc.state && frm.doc.bid_security) {
-            frm.add_custom_button(__('Security Returned'), function() {
-                confirm_and_update_status(frm, "Security Returned", __("Are you sure you want to request Finance Team to record return of the security?"), __("Security Returned successfully!"));
-            });
-        
+            const allowed_roles = ["Sales Manager", "System Manager"];
+            const user_has_access = allowed_roles.some(role => frappe.user_roles.includes(role));
+            if (user_has_access) {
+                frm.add_custom_button(__('Security Returned'), function() {
+                    confirm_and_update_status(frm, "Security Returned", __("Are you sure you want to request Finance Team to record return of the security?"), __("Security Returned successfully!"));
+                });
+            }
+
         }
 
 
         if (frm.doc.docstatus === 1 && frm.doc.state === "Performance Security Submitted") {
-            frm.add_custom_button(__('Security Returned'), function() {
-                confirm_and_update_status(frm, "Security Returned", __("Are you sure you want to return the security?"), __("Security Returned successfully!"));
-            });
+             const allowed_roles = ["Sales Manager", "System Manager"];
+            const user_has_access = allowed_roles.some(role => frappe.user_roles.includes(role));
+            if (user_has_access) {
+                frm.add_custom_button(__('Security Returned'), function() {
+                    confirm_and_update_status(frm, "Security Returned", __("Are you sure you want to return the security?"), __("Security Returned successfully!"));
+                });
+            }
         }
 
         if (frm.doc.docstatus === 1 && frm.doc.state === "Security Returned") {
-            frm.add_custom_button(__('Submit Return Entry'), function() {
-				call_method(frm, "create_security_return_entry", {}, 
-				__("Bid Security Entry created successfully!"));
-			}).addClass("btn-secondary");
+            const allowed_roles = ["Accounts Manager", "System Manager"];
+            const user_has_access = allowed_roles.some(role => frappe.user_roles.includes(role));
+            if (user_has_access) {
+                frm.add_custom_button(__('Submit Return Entry'), function() {
+                    call_method(frm, "create_security_return_entry", {},
+                    __("Bid Security Entry created successfully!"));
+                }).addClass("btn-secondary");
+            }
         }
 
-
-            frm.add_custom_button(__('Update Information'), function() {    
-            ['issuing_date', 'expiry_date', 'security_reference_number'].forEach(field => {
-                frm.set_df_property(field, 'allow_on_submit', true);
-            });
-        }, __('Update'));
-
-
-        
+        if (frm.doc.docstatus === 1 && frm.doc.state === "Performance Security Submitted") {
+            const allowed_roles = ["Sales Manager", "System Manager"];
+            const user_has_access = allowed_roles.some(role => frappe.user_roles.includes(role));
+            if (user_has_access) {
+                frm.add_custom_button(__('Update Information'), function() {    
+                    ['issuing_date', 'expiry_date', 'security_reference_number'].forEach(field => {
+                        frm.set_df_property(field, 'allow_on_submit', true);
+                });
+                }, __('Update'));
+            }
+        }
 
 	},
 
